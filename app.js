@@ -62,7 +62,7 @@
         (i.sub || extra ? '<dl class="d-facts">' + (i.sub ? "<dt>" + t.contents + "</dt><dd>" + esc(i.sub) + "</dd>" : "") + (extra ? "<dt>" + t.option + "</dt><dd>" + esc(extra) + "</dd>" : "") + "</dl>" : "") +
         '<div class="d-info"><div><b>' + t.ingr + "</b><span>" + t.ask + "</span></div><div><b>" + t.allergy + "</b><span>" + t.ask + "</span></div><p>" + t.askNote + "</p></div>" +
         (lang !== "ko" ? '<div class="d-staff">' + t.show + " <b>" + esc(i.ko) + "</b></div>" : "") +
-        '<p class="foot">' + (i.cat === "drink" ? "" : t.foot) + "<small>" + t.note + "</small></p>" +   // 음료(캔·주스 등)는 떡기리 떡이 아니라 무첨가 문구 뺌
+        '<p class="foot">' + (i.cat === "drink" || /^d-/.test(i.cat) ? "" : t.foot) + "<small>" + t.note + "</small></p>" +   // 음료(캔·주스 등)는 떡기리 떡이 아니라 무첨가 문구 뺌
       "</main>" +
       '<div class="bar"><a class="btn" id="go-all" href="' + PAGE.root + "?lang=" + lang + '">' + t.all + " →</a></div>";
   }

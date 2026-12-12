@@ -6,7 +6,7 @@
 <title>떡기리 종로점 쇼카드 인쇄</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="data.js?v=mxkxk84k"></script>
+<script src="data.js?v=mxkz7ddj"></script>
 <style>
   :root { --teal: #103D3A; --ivory: #FBF8F2; --ink: #1d1d1b; }
   * { box-sizing: border-box; }
@@ -69,7 +69,7 @@
   <div class="warn" id="warn" hidden></div>
 </div>
 <div id="sheets"></div>
-<script src="config.js?v=mxkxk84k"></script>
+<script src="config.js?v=mxkz7ddj"></script>
 <script>
 var J = window.JONGNO, SITE = (window.SITE_URL || "").replace(/\/?$/, "/");
 var byId = {}; J.items.forEach(function (i) { byId[i.id] = i; });
@@ -83,7 +83,7 @@ for (var p = 1; p <= LAST_PAGE; p++) {
 }
 // 다른 매장(window.STORE)은 기존 종로점 PDF 자리가 없으니 목록 순서대로 빈칸 없이
 if (window.STORE) {
-  PDF_ORDER = J.items.map(function (i) { return i.id; });
+  PDF_ORDER = J.items.filter(function (i) { return !i.noCard; }).map(function (i) { return i.id; });   // noCard = 사이트에만 (쇼카드 없음, 예: 공항점 음료)
   document.title = document.querySelector("h1").textContent = window.STORE.ko + " 쇼카드 인쇄";
 }
 var q = new URLSearchParams(location.search);
@@ -129,8 +129,10 @@ function render() {
 function renderPick() {
   var h = "";
   J.categories.forEach(function (c) {
+    var L2 = J.items.filter(function (i) { return i.cat === c.id && !i.noCard; });
+    if (!L2.length) return;
     h += "<b>" + c.ko + "</b>";
-    J.items.filter(function (i) { return i.cat === c.id; }).forEach(function (i) {
+    L2.forEach(function (i) {
       h += '<label><input type="checkbox" data-id="' + i.id + '"' + (picked.indexOf(i.id) >= 0 ? " checked" : "") + "> " + i.ko + "</label>";
     });
   });
