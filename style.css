@@ -79,3 +79,6 @@ a { color: inherit; text-decoration: none; }
 .about h3 { margin: 8px 0; font-size: 20px; line-height: 1.4; }
 .about p { margin: 0; font-size: 13px; line-height: 1.6; color: #dfe9e7; }
 .list-foot { padding: 14px 16px 28px; }
+
+/* 떡기리 로고를 뺀 매장: 매장 이름 글자 */
+.brand-text { display: block; font-weight: 800; font-size: 18px; line-height: 26px; color: inherit; letter-spacing: .02em; }

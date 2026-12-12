@@ -62,7 +62,7 @@
         (i.sub || extra ? '<dl class="d-facts">' + (i.sub ? "<dt>" + t.contents + "</dt><dd>" + esc(i.sub) + "</dd>" : "") + (extra ? "<dt>" + t.option + "</dt><dd>" + esc(extra) + "</dd>" : "") + "</dl>" : "") +
         '<div class="d-info"><div><b>' + t.ingr + "</b><span>" + t.ask + "</span></div><div><b>" + t.allergy + "</b><span>" + t.ask + "</span></div><p>" + t.askNote + "</p></div>" +
         (lang !== "ko" ? '<div class="d-staff">' + t.show + " <b>" + esc(i.ko) + "</b></div>" : "") +
-        '<p class="foot">' + t.foot + "<small>" + t.note + "</small></p>" +
+        '<p class="foot">' + (i.cat === "drink" ? "" : t.foot) + "<small>" + t.note + "</small></p>" +   // 음료(캔·주스 등)는 떡기리 떡이 아니라 무첨가 문구 뺌
       "</main>" +
       '<div class="bar"><a class="btn" id="go-all" href="' + PAGE.root + "?lang=" + lang + '">' + t.all + " →</a></div>";
   }
@@ -72,7 +72,7 @@
     return (msg ? '<p class="empty">' + msg + "</p>" : "") +
       '<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="' + t.search + '" value="' + esc(params.get("q") || "") + '"></label>' +
       '<div class="chips" id="chips"></div><div id="secs"></div>' +
-      '<section class="about"><small>' + t.about[0] + "</small><h3>" + t.about[1] + "</h3><p>" + t.about[2] + "</p></section>" +
+      (window.STORE && window.STORE.noLogo ? "" : '<section class="about"><small>' + t.about[0] + "</small><h3>" + t.about[1] + "</h3><p>" + t.about[2] + "</p></section>") +   // 로고 뺀 매장은 떡기리 소개도 뺌
       '<p class="foot list-foot">' + t.note + "</p>";
   }
   function fillList() {
@@ -107,10 +107,10 @@
     var item = PAGE.type === "detail" && J.items.filter(function (i) { return i.id === PAGE.id; })[0];
     if (item) {
       app.innerHTML = detail(item);
-      document.title = name(item) + " · DDEOK GIRI";
+      document.title = name(item) + (window.STORE && window.STORE.noLogo ? " · " + window.STORE.label : " · DDEOK GIRI");
     } else {
       app.innerHTML = list(PAGE.type === "detail" ? T[lang].notFound : "");
-      document.title = "DDEOK GIRI · " + (window.STORE ? window.STORE.label : "JONGNO");
+      document.title = window.STORE && window.STORE.noLogo ? (window.STORE.brandText ? window.STORE.brandText + " · " : "") + window.STORE.label : "DDEOK GIRI · " + (window.STORE ? window.STORE.label : "JONGNO");
       fillList();
       document.getElementById("q").oninput = fillList;
       document.getElementById("chips").onclick = function (e) { var c = e.target.getAttribute("data-c"); if (c) { cat = c; fillList(); } };
