@@ -46,6 +46,21 @@
       ' onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"><span>' + label + "</span></div>";
   }
 
+  // 원재료·알레르기: window.ALLERGENS(매장별 참고용 자료)가 있으면 보여 주고, 없으면 "직원에게 문의"
+  var INFO_T = {
+    ko: { none: "없음", note: "참고용 정보예요. 매장 레시피에 따라 다를 수 있으니, 알레르기가 있으면 구매 전 꼭 직원에게 확인해 주세요." },
+    en: { none: "None", note: "For reference only. Recipes may vary — if you have allergies, please check with our staff before buying." },
+    zh: { none: "无", note: "仅供参考，配方可能有所不同。如有过敏，购买前请务必向店员确认。" },
+    ja: { none: "なし", note: "参考情報です。レシピにより異なる場合があります。アレルギーのある方は、ご購入前に必ずスタッフへご確認ください。" }
+  };
+  function info(i, t) {
+    var A = window.ALLERGENS, v = A && A.items[i.id];
+    if (!v) return '<div class="d-info"><div><b>' + t.ingr + "</b><span>" + t.ask + "</span></div><div><b>" + t.allergy + "</b><span>" + t.ask + "</span></div><p>" + t.askNote + "</p></div>";
+    var k = LANGS.indexOf(lang) - 1, tr = function (w) { return k < 0 || !A.dict[w] ? w : A.dict[w][k]; };
+    var al = v.a === null ? t.ask : v.a.length ? v.a.map(tr).join(", ") : INFO_T[lang].none;
+    return '<div class="d-info"><div><b>' + t.ingr + "</b><span>" + esc(v.i.map(tr).join(", ")) + "</span></div><div><b>" + t.allergy + "</b><span>" + esc(al) + "</span></div><p>" + INFO_T[lang].note + "</p></div>";
+  }
+
   function detail(i) {
     var t = T[lang], d = window.SHOW_DRAFT_DESC && DR.desc[i.id];
     var extra = i.extra ? i.extra.split(" · ")[lang === "ko" ? 0 : 1] : "";
@@ -60,7 +75,7 @@
         price +
         (d ? '<p class="d-desc">' + esc(d[lang]) + "</p>" : "") +
         (i.sub || extra ? '<dl class="d-facts">' + (i.sub ? "<dt>" + t.contents + "</dt><dd>" + esc(i.sub) + "</dd>" : "") + (extra ? "<dt>" + t.option + "</dt><dd>" + esc(extra) + "</dd>" : "") + "</dl>" : "") +
-        '<div class="d-info"><div><b>' + t.ingr + "</b><span>" + t.ask + "</span></div><div><b>" + t.allergy + "</b><span>" + t.ask + "</span></div><p>" + t.askNote + "</p></div>" +
+        info(i, t) +
         (lang !== "ko" ? '<div class="d-staff">' + t.show + " <b>" + esc(i.ko) + "</b></div>" : "") +
         '<p class="foot">' + (i.cat === "drink" || /^d-/.test(i.cat) ? "" : t.foot) + "<small>" + t.note + "</small></p>" +   // 음료(캔·주스 등)는 떡기리 떡이 아니라 무첨가 문구 뺌
       "</main>" +
